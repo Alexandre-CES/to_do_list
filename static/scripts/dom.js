@@ -1,15 +1,9 @@
 
 //-->Menu
-var sideMenu = document.querySelector('#side_menu')
-var ul = document.querySelector('#side_menu_ul')
+const sideMenu = document.querySelector('.side_menu');
 
-var ul_visible = false
-
-function hide_span(){
-    ul_visible = !ul_visible;
-
-    ul.style.width = ul_visible ? '50px' : '0px';
-    ul.style.minWidth = ul_visible ? '100%' : '0px';
+function hide_span() {
+    sideMenu.classList.toggle('active');
 }
 
 //-->Index

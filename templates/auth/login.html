@@ -2,7 +2,7 @@
 
 {% block head %} 
 {{ super() }}
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/auth.css') }}">
 <title>Login</title> 
 {% endblock %}
 
@@ -10,20 +10,34 @@
 {% block header %} {% endblock %}
 
 {% block main %}
-
-<div>
-    <div id="login">
+<section class="form">
+    <div>
         <form action="{{ url_for('auth.login') }}" method="post" autocomplete="off">
-            <div>
-                <input  required autocomplete="off" min="5" max="20" autofocus name="user" placeholder="Usuário" type="text">
+            <h1>Login</h1>
+            <div class="input-box">
+                <div>
+                    <div>
+                        <label for="user">Usuário:</label>
+                    </div>
+                    <input required min="5" max="20" id="user" name="user" placeholder="Usuário" type="text">
+                </div>
+                <div>
+                    <div>
+                        <label for="password">Senha:</label>
+                    </div>
+                    <input required min="10" max="20" id="password" name="password" placeholder="senha" type="password">
+                </div>
             </div>
-            <div>
-                <input autocomplete="off" required min="10" max="20" autofocus name="password" placeholder="Senha" type="password">
+            <div class="text-center">
+                <div>
+                    <button type="submit" class="btn">Logar</button>
+                </div>
+                <p>
+                    Ainda não cadastrado? <a href="{{ url_for('auth.register') }}" class="btn">Cadastrar</a>
+                </p>
             </div>
-            <button type="submit">Logar</button>
         </form>
-        <p>Não está registrado ainda? <a href="{{ url_for('auth.register') }}">Registre-se</a></p>
     </div>
-</div>
+</section>
 {% endblock %}
 

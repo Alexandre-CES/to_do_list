@@ -3,8 +3,7 @@ from database.connection import db
 from database.models import *
 from helpers.auth import *
 
-bp = Blueprint('friends', __name__)
-
+bp = Blueprint('friends', __name__, template_folder='../templates', url_prefix='/friends')
 bp.before_request(require_login)
 
 @bp.route('/friends', endpoint='friends')
@@ -49,66 +48,91 @@ def see_friend_task(friend_id):
 
         return render_template('friends/see_friend_tasks.html', friend_tasks=friend_tasks, friend_username=friend_username)
 
-@bp.route('/add_friend', endpoint='add_friend', methods=['GET','POST'])
+def redirect_add_friend(error=None):
+    if error:
+        return redirect(url_for('friends.add_friend', errors=[error]))
+
+    return redirect(url_for('friends.add_friend'))
+
+@bp.route('/add_friend', methods=['GET'])
 def add_friend():
+    user_id = session['user_id']
 
-    id = session['user_id']
- 
-    if request.method == 'POST':
-        
-        requested_id = request.form.get('requested_id')
+    requests = (
+        db.session.query(User)
+        .join(Request, Request.user_id == User.id)
+        .filter(Request.requested_id == user_id)
+        .all()
+    )
 
-        # Todo: apology
-        if not requested_id:
-            return 
-        
-        user_requested = db.session.query(User).filter_by(id=requested_id).first()
-        friend_request = db.session.query(Request).filter_by(user_id=id, requested_id=requested_id).first()
-        received_request = db.session.query(Request).filter_by(user_id=requested_id, requested_id=id).first()
+    errors = request.args.getlist('errors')
 
-        #no caso de não existir
-        if not user_requested:
-            return 
-        elif int(requested_id) == int(id):
-            return 
-        #no caso de enviar mais de uma vez
-        elif friend_request:
-            return redirect(url_for('friends.add_friend'))
-        #no caso de já ter recebido uma solicitação da pessoa que enviou
-        elif received_request:
-            already_friends = db.session.query(Friend).filter_by(user_id=id, friend_id=requested_id).first()
-            if already_friends:
-                return 
-            else:
-                db.session.delete(received_request)
-                new_friend = Friend(user_id=id, friend_id=requested_id)
-                db.session.add(new_friend)
-                db.session.commit()
-                new_friend = Friend(user_id=requested_id, friend_id=id)
-                db.session.add(new_friend)
-                db.session.commit()
-        else:
-            already_friends = db.session.query(Friend).filter_by(user_id=id, friend_id=requested_id).first()
-            if already_friends:
-                return 
-            else:
-                new_request = Request(user_id=id, requested_id=requested_id)
-                db.session.add(new_request)
-                db.session.commit()
+    return render_template(
+        'friends/add_friend.html',
+        user_id=user_id,
+        requests=requests,
+        errors=errors
+    )
 
-        return redirect(url_for('friends.add_friend'))
+@bp.route('/add_friend', methods=['POST'])
+def send_friend_request():
+    user_id = int(session['user_id'])
+    requested_id = request.form.get('requested_id', type=int)
+
+    # Validations
+    if requested_id is None:
+        return redirect_add_friend('Insira um ID válido')
+
+    if requested_id == user_id:
+        return redirect_add_friend('Não há como enviar para si mesmo')
+
+    if not db.session.get(User, requested_id):
+        return redirect_add_friend('Usuário não existe')
+
+    # Check friendship
+    already_friends = db.session.query(Friend).filter_by(
+        user_id=user_id,
+        friend_id=requested_id
+    ).first()
+
+    if already_friends:
+        return redirect_add_friend('Vocês já são amigos')
+
+    # Check sent request
+    sent_request = db.session.query(Request).filter_by(
+        user_id=user_id,
+        requested_id=requested_id
+    ).first()
+
+    if sent_request:
+        return redirect_add_friend('Solicitação já enviada')
+
+    # Check received request
+    received_request = db.session.query(Request).filter_by(
+        user_id=requested_id,
+        requested_id=user_id
+    ).first()
+
+    # Accept request
+    if received_request:
+        db.session.delete(received_request)
+
+        db.session.add_all([
+            Friend(user_id=user_id, friend_id=requested_id),
+            Friend(user_id=requested_id, friend_id=user_id)
+        ])
+
+    # Send request
     else:
-        #tabela que contém usuários que enviaram pedido
-        requests = []
-        requests_ids = db.session.query(Request).filter_by(requested_id=id).all()
-        for reques in requests_ids:
-            user = db.session.query(User).filter_by(id=reques.user_id).first()
-            if user:
-                requests.append({'username':user.username, 'user': user.user, 'id':user.id})       
+        db.session.add(
+            Request(user_id=user_id, requested_id=requested_id)
+        )
 
-        return render_template('friends/add_friend.html', user_id=id, requests=requests)
+    db.session.commit()
 
-#aceitar solicitação de amizade
+    return redirect_add_friend()
+
+#accept request
 @bp.route('/accept_friend_request/<int:request_id>', endpoint='accept_friend_request')
 def accept_friend_request(request_id):
 
@@ -127,7 +151,7 @@ def accept_friend_request(request_id):
 
     return redirect(url_for('friends.add_friend'))
 
-#recusar solicitação de amizade
+#reject request
 @bp.route('/reject_friend_request/<int:request_id>', endpoint='reject_friend_request')
 def reject_friend_request(request_id):
 

@@ -5,39 +5,46 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/add_friend.css') }}">
 {% endblock %}
 {% block header %}
-<h1>Adicionar Amigo</h1>
+    <h1>Adicionar Amigo</h1>
 {{ super() }}
     
 {% endblock %}
 
 {% block main %}
-{{ super() }}
-
-<section id="add_friends_section">
-    <div id="show_requests">
-        <h1>Pedidos</h1>
-        <ul>
-        {% for request in requests %}
-            <li>
-                <h2>{{ request['username'] }}</h2>
-                <h3>{{ request['user'] }}</h3>
-                <h4>{{ request['id'] }}</h4>
-                <a id="add_friend_accept_link" href="/accept_friend_request/{{ request.id }}"><i class="bi bi-person-add"></i></a>
-                <a id="add_friend_reject_link" href="/reject_friend_request/{{ request.id }}"><i class="bi bi-dash-circle"></i></a>
-            </li>
-        {% endfor %}
-        </ul>
-    </div>
-
-    <div id="request_friend">
-        <h1>Enviar pedido</h1>
-        <form action="/add_friend" method="post">
-            <div>
-                <input type="number" placeholder="ID" name="requested_id" id="requested_id">
-            </div>
-            <button type="submit">Enviar</button>
-        </form>
-        <p>ID: {{ user_id }}</p>
+<section>
+    <div>
+        <div id="send_request" class="text-center">
+            <h2>Enviar pedido</h2>
+            <form action="{{ url_for('friends.add_friend') }}" method="post">
+                <div>
+                    <input type="number" placeholder="ID do amigo" name="requested_id" id="requested_id">
+                </div>
+                <button type="submit" class="btn">Enviar pedido</button>
+            </form>
+            <p>Seu ID: <strong>{{ user_id }}</strong></p>
+        </div>
+        <div>
+            <h2 class="text-center">Pedidos</h2>
+            <ul>
+            {% for request in requests %}
+                <li>
+                    <div>
+                        <h3>{{ request['username'] }}</h3>
+                        <h4>{{ request['user'] }}</h4>
+                        <p>{{ request['id'] }}</p>
+                    </div>
+                    <div class="actions">
+                        <a href="/friends/accept_friend_request/{{ request.id }}" class="btn accept">
+                            <i class="bi bi-person-add"></i>
+                        </a>
+                        <a  href="/friends/reject_friend_request/{{ request.id }}" class="btn reject">
+                            <i class="bi bi-dash-circle"></i>
+                        </a>
+                    </div>
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
     </div>
 </section>
 {% endblock %}

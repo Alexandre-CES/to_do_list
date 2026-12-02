@@ -7,22 +7,24 @@
 }
 
 :root{
-    --color-background:#10181d;
-    --color-surface:#1c2e3c;
+    --color-background:#090e11;
+    --color-surface:#142531;
 
     --color-text:white;
     --color-muted:gray;
 
     --color1: #BFBB84;
-    --color2: #87bc32;
+    --color2: #4f8fc6;
 
     --fontTitle: Arial, Verdana, sans-serif;
     --fontMenu: monospace;
     --fontText: sans-serif;
 }
 
-body{
+html, body{
     height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
 
     color: var(--color-text);
     background-color: var(--color-background);

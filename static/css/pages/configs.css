@@ -1,0 +1,43 @@
+section{
+  width: 90%;
+  max-width: 500px;
+
+  margin: 100px auto;
+  padding: 30px;
+
+  border-radius: 35px;
+
+  background-color: var(--color-surface);
+
+
+  & > div:first-child{
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-muted);
+  }
+
+  & h2{
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--color2);
+  }
+
+  & strong{
+    color: var(--color-text);
+  }
+
+  & p{
+    color: var(--color-muted);
+  }
+
+  & h3{
+    margin: 10px 0;
+  }
+
+  & a{
+    padding: 5px 10px;
+    color: var(--color1);
+    background-color: var(--color-background);
+  }
+
+}

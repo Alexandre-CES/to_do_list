@@ -16,36 +16,58 @@
 <!--main-->
 {% block main %}
 {{ super() }}
-
-<div>
-    <table>
-        <thead>
-            <tr>
-                <th>Prioridade</th>
-                <th>Tarefa</th>
-                <th>Descrição</th>
-                <th>Tempo restante</th>
-                <th>Começo</th>
-                <th>Término</th>
-            </tr>
-        </thead>
-        <tbody>
+<section class="to-do-list">
+    <div>
+        <div class="add-task-button text-center">
+            <a href="{{ url_for('tasks.add_task') }}" class="btn">
+                <i class="bi bi-plus-circle"></i>
+            </a>
+        </div>
+        <div class="tasks">
+            {% if tasks %}
             {% for task in tasks %}
-                <tr class="task_row">
-                    <td class="task_priority">{{task['priority']}}</td>
-                    <td>{{ task['task'] }}</td>
-                    <td>{{ task['description'] }}</td>
-                    <td class="task_remaining_time">0</td>
-                    <td class="task_start">{{ task['start'] }}</td>
-                    <td class="task_ending">{{ task['ending'] }}</td>
-                </tr>
+            <div>
+                <div class="priority priority-{{task.priority}}"></div>
+                <div class="infos">
+                    <h2>{{task["task"]}}</h2>
+                    <p>{{task["description"]}}</p>
+                </div>
+            </div>
             {% endfor %}
-        </tbody>
-    </table>
-</div>
+            {% else %}
+            <div>
+                <h2>Adicione uma tarefa para começar</h2>
+                
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
 {% endblock %}
 
-{% block script %}
-{{ super() }}
-
-{% endblock %}
+<!--
+<table>
+            <thead>
+                <tr>
+                    <th>Prioridade</th>
+                    <th>Tarefa</th>
+                    <th>Descrição</th>
+                    <th>Tempo restante</th>
+                    <th>Começo</th>
+                    <th>Término</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                    <tr class="task_row">
+                        <td class="task_priority">{{task['priority']}}</td>
+                        <td>{{ task['task'] }}</td>
+                        <td>{{ task['description'] }}</td>
+                        <td class="task_remaining_time">0</td>
+                        <td class="task_start">{{ task['start'] }}</td>
+                        <td class="task_ending">{{ task['ending'] }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+-->

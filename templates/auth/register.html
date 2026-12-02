@@ -2,7 +2,8 @@
 
 {% block head %}
 {{ super() }}
- <title>Register</title> 
+<title>Register</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/auth.css') }}"> 
 {% endblock %}
 
 {% block header %}
@@ -11,26 +12,49 @@
 
 
 {% block main %}
-<div>
-    <div id="register">
-        <form action="{{ url_for('auth.register') }}" method="post">
-            <div>
-                <input autocomplete="off" autofocus min="1" max="20" name="username" placeholder="Nome(opcional)" type="text"> 
+<section class="form">
+    <div>
+        <form action="{{ url_for('auth.register') }}" method="post" autocomplete="off">
+            <h1>Cadastro</h1>
+            <div class="input-box">
+                <div>
+                    <div>
+                        <label for="username">Nome:</label>
+                    </div>
+                    <div>
+                        <input id="username" name="username" type="text" min="1" max="20" placeholder="(opcional)" autofocus>
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        <label for="user">Usuário:</label>
+                    </div>
+                    <input required min="5" max="20" id="user" name="user" placeholder="Usuário" type="text">
+                </div>
+                <div>
+                    <div>
+                        <label for="password">Senha:</label>
+                    </div>
+                    <input required min="10" max="20" id="password" name="password" placeholder="senha" type="password">
+                </div>
+                <div>
+                    <div>
+                        <label for="confirm_password">Confirmar senha:</label>
+                    </div>
+                    <input required id="confirm_password" name="confirm_password" placeholder="confirmar senha" type="password">
+                </div>
             </div>
-            <div>
-                <input autocomplete="off" required min="5" max="20" name="user" placeholder="Usuário" type="text">
+            <div class="text-center">
+                <div>
+                    <button type="submit" class="btn">Registrar</button>
+                </div>
+                <p>
+                    Já tem conta? <a href="{{ url_for('auth.login') }}" class="btn">Logar</a>
+                </p>
             </div>
-            <div>
-                <input autocomplete="off" required min="10" max="20" name="password" placeholder="senha" type="password">
-            </div>
-            <div>
-                <input autocomplete="off" required name="confirm_password" placeholder="confirmar senha" type="password">
-            </div>
-            <button type="submit">Registrar</button>
         </form>
-        <p>Já está registrado? <a href="{{ url_for('auth.login') }}">Logar</a></p>
     </div>
-</div>
+</section>
 {% endblock %}
 
 {% block menu %}{% endblock %}

@@ -17,14 +17,28 @@
 {% block main %}
 {{ super() }}
 
-<section id="config_section">
-    <h1>Informações do usuário</h1>
-    <h2><strong>Nome:</strong> {{ user['username'] }}</h2>
-    <h2><strong>Usuário:</strong> {{ user['user'] }}</h2>
-    <h1>Ações</h1>
-    <h2><a class="change_account_info_settings" href="{{ url_for('account.change_username') }}">Trocar nome</a></h2>
-    <h2><a class="change_account_info_settings" href="{{ url_for('account.change_password') }}">Trocar senha</a></h2>
-    <h2><a id="logout" href="{{ url_for('auth.logout') }}">Deslogar</a></h2>
+<section>
+    <div>
+        <h2>Informações do usuário</h2>
+        <div>
+            <p><strong>Nome:</strong> {{ user['username'] }}</p>
+            <p><strong>Usuário:</strong> {{ user['user'] }}</p>
+        </div>
+    </div>
+    <div>
+        <h2>Ações</h2>
+        <div>
+            <div>
+                <h3>Alterações</h3>
+                <a class="btn" href="{{ url_for('account.change_username') }}">Trocar nome</a>
+                <a class="btn" href="{{ url_for('account.change_password') }}">Trocar senha</a>
+            </div>
+            <div>
+                <h3>conta</h3>
+                <a id="logout" href="{{ url_for('auth.logout') }}" class="btn">Deslogar</a>
+            </div>
+        </div>
+    </div>
 </section>
 
 {% endblock %}

@@ -8,6 +8,6 @@ class Task(Base):
     user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
     priority = Column(Integer, nullable=False)
     task = Column(String(42), nullable=False)
-    description = Column(String(245))
+    description = Column(String(250))
     start = Column(DateTime, default=datetime.now(), nullable=False)
     ending = Column(DateTime, nullable=True)

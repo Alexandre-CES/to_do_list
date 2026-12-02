@@ -7,48 +7,66 @@
 {% endblock %}
 
 {% block header %}
-    <h1>Adicionar Tarefa</h1>
-    {{ super() }}
+{{ super() }}
+    <h1>Adicionar Tarefa</h1>    
 {% endblock %}
 
 {% block main %}
 
-<section id="add_task_section">
-    <form action="/add_task" method="post">
-
-        <div class="div_item_add_task">
-            <span>Prioridade:</span>
-            <select required name="priority" id="priority">
-
-                {% for priority in priorities %}
-                    <option value="{{ priority }}"> {{ priority }}</option>
-                {% endfor %}
-
-            </select>
-        </div>
-
-        <div id="add_task_tarefa" class="div_item_add_task">
-            <span>Tarefa:</span>
-            <input required autocomplete="off" placeholder="Máximo 42 letras incluindo espaços" min="1" max="42" type="text" name="task" id="task">
-        </div>
-
-        <div class="div_item_add_task">
-            <div>Descrição:</div>
-            <div id="description">    
-                <textarea  placeholder="Breve descrição da tarefa (maximo 245 letras contando os espaços)" name="description" id="description" cols="30" rows="10" maxlength="245"></textarea>
+<section class="form">
+    <div>
+        <form action="/add_task" method="post">
+            <h2>Preencha os campos</h2>
+            <div class="input-box">
+                <div>
+                    <div>
+                        <label for="priority">Prioridade:</label>
+                    </div>
+                    <div>
+                        <select required name="priority" id="priority">
+                            {% for priority in priorities %}
+                                <option value="{{ priority }}"> {{ priority }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        <label for="task">Tarefa:</label>
+                    </div>
+                    <div>
+                        <input required autocomplete="off" placeholder="Máximo 42 letras incluindo espaços" min="1" max="42" type="text" name="task" id="task">
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        <label for="description">Descrição:</label>
+                    </div>
+                    <div>
+                        <textarea  placeholder="Breve descrição da tarefa (maximo 250 letras contando os espaços)" name="description" id="description" maxlength="250"></textarea>
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        <label for="start">Começo: </label>
+                    </div>
+                    <div>
+                        <input type="datetime-local" name="start" id="start">
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        <label for="ending">Término: </label>
+                    </div>
+                    <div>
+                        <input type="datetime-local" name="ending" id="ending">
+                    </div>
+                </div>
             </div>
-        </div>
-        
-        <div class="div_item_add_task">
-            <span>Começo: </span>
-            <input type="datetime-local" name="start" id="start">
-        </div>
-        <div class="div_item_add_task">
-            <span>Término: </span>
-            <input type="datetime-local" name="ending" id="ending">
-        </div>
-
-        <button id="button_add_task" type="submit">Adicionar</button>
-    </form>
+            <div class="text-center">
+                <button type="submit" class="btn">Adicionar</button>
+            </div>
+        </form>
+    </div>
 </section>
 {% endblock %}
