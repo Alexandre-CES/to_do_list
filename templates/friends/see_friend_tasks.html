@@ -11,32 +11,28 @@
 
 {% block main %}
 {{ super() }}
-<div>
-    <table>
-        <thead>
-            <tr>
-                <th>Prioridade</th>
-                <th>Tarefa</th>
-                <th>Descrição</th>
-                <th>Tempo restante</th>
-                <th>Começo</th>
-                <th>Término</th>
-            </tr>
-        </thead>
-        <tbody>
+<section class="to-do-list">
+    <div>
+        <div class="tasks">
+            {% if friend_tasks %}
             {% for task in friend_tasks %}
-                <tr class="table_task_tr">
-                    <td class="td_priority">{{task['priority']}}</td>
-                    <td>{{ task['task'] }}</td>
-                    <td class="td_description">{{ task['description'] }}</td>
-                    <td class="remaining_time_td">0</td>
-                    <td class="table_datetime_start">{{ task['start'] }}</td>
-                    <td class="table_datetime_ending">{{ task['ending'] }}</td>
-                </tr>
+            <div>
+                <div class="priority priority-{{task.priority}}"></div>
+                <div class="infos">
+                    <h2>{{task["task"]}}</h2>
+                    <p>{{task["description"]}}</p>
+                </div>
+            </div>
             {% endfor %}
-        </tbody>
-    </table>
-</div>
+            {% else %}
+            <div>
+                <h2>Amigo não tem nenhuma tarefa</h2>
+                
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
 {% endblock %}
 
 {% block script %}

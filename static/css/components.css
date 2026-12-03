@@ -274,11 +274,12 @@ section.to-do-list{
     & > div{
         width: 90%;
         max-width: 800px;
+        margin-top: 50px;
     }
 
     /* Task button */
     & .add-task-button{
-        margin: 20px 0;
+        margin-bottom: 20px;
     }
 
     & .add-task-button a{

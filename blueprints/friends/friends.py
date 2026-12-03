@@ -6,7 +6,7 @@ from helpers.auth import *
 bp = Blueprint('friends', __name__, template_folder='../templates', url_prefix='/friends')
 bp.before_request(require_login)
 
-@bp.route('/friends', endpoint='friends')
+@bp.route('/', endpoint='friends')
 def friends_f():
 
     id = session['user_id']
@@ -31,20 +31,18 @@ def see_friend_task(friend_id):
     if not id:
         return redirect(url_for('/login'))
 
-    is_friend = Friend.query.filter_by(user_id=id, friend_id=friend_id).first()
+    is_friend = db.session.query(Friend).filter_by(user_id=id, friend_id=friend_id).first()
     if not is_friend:
-        return 
+        return redirect(url_for('/friends'))
     else:
-        db.session.query(User).filter_by(id=id).all()
         friend_tasks = db.session.query(Task).filter_by(user_id=friend_id).all()
 
         friend_user = db.session.query(User).filter_by(id=friend_id).first()
         friend_username_info = friend_user.username
 
+        friend_username = friend_username_info 
         if len(friend_username_info) > 10:
-            friend_username = friend_username_info[:10]
-        else:
-            friend_username = friend_username_info        
+            friend_username = friend_username_info[:10]       
 
         return render_template('friends/see_friend_tasks.html', friend_tasks=friend_tasks, friend_username=friend_username)
 
