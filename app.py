@@ -4,17 +4,19 @@ from flask_session import Session
 from configs.config import Config
 from helpers.auth import login_required
 from database.models import *
-from database.connection import db, Base, engine
-
-app = Flask(__name__)
-app.config.from_object(Config)
+from database.connection import db, Base, engine, DATABASE_URI
 
 if os.environ.get("VERCEL"):
     app = Flask(__name__, instance_path="/tmp")
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:////tmp/banco.db"
 else:
     app = Flask(__name__)
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///banco.db"
+
+app.config.from_object(Config)
+app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URI
+
+if os.environ.get("VERCEL") and app.config.get("SESSION_TYPE") == "filesystem":
+    os.makedirs("/tmp/flask_session", exist_ok=True)
+    app.config["SESSION_FILE_DIR"] = "/tmp/flask_session"
 
 db.init_app(app)
 Session(app)
