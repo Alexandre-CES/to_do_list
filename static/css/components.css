@@ -279,7 +279,7 @@ section.to-do-list{
 
     /* Task button */
     & .add-task-button{
-        margin-bottom: 20px;
+        margin-bottom: 15px;
     }
 
     & .add-task-button a{

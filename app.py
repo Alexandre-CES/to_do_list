@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, session
 from flask_session import Session
 from configs.config import Config
@@ -7,6 +8,13 @@ from database.connection import db, Base, engine
 
 app = Flask(__name__)
 app.config.from_object(Config)
+
+if os.environ.get("VERCEL"):
+    app = Flask(__name__, instance_path="/tmp")
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:////tmp/banco.db"
+else:
+    app = Flask(__name__)
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///banco.db"
 
 db.init_app(app)
 Session(app)
