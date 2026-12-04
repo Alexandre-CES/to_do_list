@@ -6,10 +6,10 @@ from helpers.auth import login_required
 from database.models import *
 from database.connection import db, Base, engine, DATABASE_URI
 
+app = Flask(__name__)
+
 if os.environ.get("VERCEL"):
-    app = Flask(__name__, instance_path="/tmp")
-else:
-    app = Flask(__name__)
+    app.instance_path = "/tmp"
 
 app.config.from_object(Config)
 app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URI
